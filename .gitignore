@@ -4,3 +4,7 @@ obj/
 riderModule.iml
 /_ReSharper.Caches/
 .idea/
+
+# keep rules.txt local
+project-ideas.md
+
