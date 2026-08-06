@@ -5,7 +5,7 @@ namespace ConsoleToolBox;
 
 public class MenuManager : IPrintable
 {
-    private string? _rawChoice = null;
+    private string? _rawChoice;
     private static readonly List<string> Options =
     [
         "Disk Analyzer",
@@ -16,11 +16,13 @@ public class MenuManager : IPrintable
     ];
 
     private readonly SelectionPrompt<string> _prompt = new SelectionPrompt<string>()
-        .Title("Choose the tool:")
+        .Title("[cyan]Choose the [bold]tool[/][/]:")
         .WrapAround()   // permette di navigare tra le opzioni in modo circolare
+        .HighlightStyle(new Style(Color.Green, null, Decoration.Bold))
         .AddChoices(Options);
 
-    // Mostra le scelte possibili e ritorna il numero corrispondente
+    ///<summary>Prompta il menu all'utente</summary>
+    ///<returns>Codice numerico della scelta</returns> 
     public int Print()
     {
         // legge la scelta dall'utente
