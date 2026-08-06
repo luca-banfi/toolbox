@@ -1,11 +1,10 @@
-using ConsoleToolBox.Interfaces;
 using Spectre.Console;
 
 namespace ConsoleToolBox;
 
-public class MenuManager : IPrintable
+public class MenuManager
 {
-    private string? _rawChoice;
+    private string? _rawChoice = null;
     private static readonly List<string> Options =
     [
         "Disk Analyzer",
@@ -16,14 +15,12 @@ public class MenuManager : IPrintable
     ];
 
     private readonly SelectionPrompt<string> _prompt = new SelectionPrompt<string>()
-        .Title("[cyan]Choose the [bold]tool[/][/]:")
+        .Title("Choose the tool:")
         .WrapAround()   // permette di navigare tra le opzioni in modo circolare
-        .HighlightStyle(new Style(Color.Green, null, Decoration.Bold))
         .AddChoices(Options);
 
-    ///<summary>Prompta il menu all'utente</summary>
-    ///<returns>Codice numerico della scelta</returns> 
-    public int Print()
+    // Mostra le scelte possibili e ritorna il numero corrispondente
+    public int prompt()
     {
         // legge la scelta dall'utente
         _rawChoice = AnsiConsole.Prompt(_prompt);
