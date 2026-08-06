@@ -20,7 +20,7 @@ public class MenuManager
         .AddChoices(Options);
 
     // Mostra le scelte possibili e ritorna il numero corrispondente
-    public int prompt()
+    public int Prompt()
     {
         // legge la scelta dall'utente
         _rawChoice = AnsiConsole.Prompt(_prompt);

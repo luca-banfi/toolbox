@@ -34,7 +34,7 @@ namespace ConsoleToolBox
                 {
                     int choice = 0;
                     MenuManager menu = new MenuManager(); 
-                    choice = menu.Print();
+                    choice = menu.Prompt();
                     Console.WriteLine(choice);
                 }
                 
