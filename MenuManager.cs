@@ -1,9 +1,8 @@
-using ConsoleToolBox.Interfaces;
 using Spectre.Console;
 
 namespace ConsoleToolBox;
 
-public class MenuManager : IPrintable
+public class MenuManager
 {
     private string? _rawChoice = null;
     private static readonly List<string> Options =
@@ -21,7 +20,7 @@ public class MenuManager : IPrintable
         .AddChoices(Options);
 
     // Mostra le scelte possibili e ritorna il numero corrispondente
-    public int Print()
+    public int prompt()
     {
         // legge la scelta dall'utente
         _rawChoice = AnsiConsole.Prompt(_prompt);
