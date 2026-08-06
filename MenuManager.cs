@@ -1,8 +1,9 @@
+using ConsoleToolBox.Interfaces;
 using Spectre.Console;
 
 namespace ConsoleToolBox;
 
-public class MenuManager
+public class MenuManager : IPrintable
 {
     private string? _rawChoice = null;
     private static readonly List<string> Options =
@@ -10,14 +11,17 @@ public class MenuManager
         "Disk Analyzer",
         "RAM Analyzer",
         "Network Analyzer",
-        "Process Analyzer"
+        "Process Analyzer",
+        "Exit"
     ];
 
     private readonly SelectionPrompt<string> _prompt = new SelectionPrompt<string>()
-        .Title("Choose the tool")
+        .Title("Choose the tool:")
+        .WrapAround()   // permette di navigare tra le opzioni in modo circolare
         .AddChoices(Options);
 
-    public int PromptMenu()
+    // Mostra le scelte possibili e ritorna il numero corrispondente
+    public int Print()
     {
         // legge la scelta dall'utente
         _rawChoice = AnsiConsole.Prompt(_prompt);
@@ -29,11 +33,12 @@ public class MenuManager
             "RAM Analyzer" => 2,
             "Network Analyzer" => 3,
             "Process Analyzer" => 4,
+            "Exit" => 5,
             _ => 0
         };
         
         // echo della scelta
-        Console.WriteLine($"\nYou chose {_rawChoice}!");
+        AnsiConsole.MarkupLine($"\nYou chose [green]{_rawChoice}[/]!");
 
         return choice;
     }

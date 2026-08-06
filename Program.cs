@@ -8,7 +8,7 @@ static class Program
         
         MenuManager menu = new MenuManager();
         
-        choice = menu.PromptMenu();
+        choice = menu.Print();
         
         Console.WriteLine(choice);
     }
