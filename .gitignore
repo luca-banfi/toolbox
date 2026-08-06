@@ -8,3 +8,6 @@ riderModule.iml
 # keep rules.txt local
 project-ideas.md
 
+# keep local settings
+*.user
+
