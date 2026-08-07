@@ -1,4 +1,4 @@
-namespace ConsoleToolBox.Disk__Analyzer;
+namespace ConsoleToolBox.DiskAnalyzer;
 
 public class Disk__Analyzer
 {

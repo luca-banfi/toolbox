@@ -1,4 +1,4 @@
-namespace ConsoleToolBox.Network_Analyzer;
+namespace ConsoleToolBox.NetworkAnalyzer;
 
 public class NetworkAnalyzer
 {

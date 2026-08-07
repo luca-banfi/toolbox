@@ -1,4 +1,4 @@
-namespace ConsoleToolBox.Process_Analyzer;
+namespace ConsoleToolBox.ProcessAnalyzer;
 
 public class ProcessAnalyzer
 {

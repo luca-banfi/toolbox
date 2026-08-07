@@ -1,4 +1,4 @@
-namespace ConsoleToolBox.RAM_Analyzer;
+namespace ConsoleToolBox.RAMAnalyzer;
 
 public class RamAnalyzer
 {
