@@ -45,8 +45,9 @@ namespace ConsoleToolBox
              * Qui sotto si può mettere codice di prova che verrà eseguito sempre
              * all'avvio del programma (dopo aver selezionato una qualsiasi scelta nel menu)
              */
-            
-            
+
+            var result = DiskAnalyzer.DiskAnalyzer.Scan("/");
+            result.Print();
             
             
             
