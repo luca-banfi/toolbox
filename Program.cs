@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel;
 using ConsoleToolBox;
+using ConsoleToolBox.DiskAnalyzer.Models;
 using Spectre.Console.Cli;
 
 // Esegue l'applicazione
@@ -10,6 +11,8 @@ namespace ConsoleToolBox
 {
     internal class ToolBoxCommand : Command<ToolBoxCommand.Settings>
     {
+        private int choice = 0; // scelta nel menu
+        
         // Inizializzazione possibili parametri e opzioni del CLI
         public class Settings : CommandSettings
         {
@@ -23,25 +26,35 @@ namespace ConsoleToolBox
             public bool Menu { get; set; } 
         }
         
-        #region Execute
         
-            /// <summary>
-            /// Esegue il programma tenendo conto dei parametri e opzioni passate
-            /// </summary>
-            protected override int Execute(CommandContext context, Settings settings, CancellationToken cancellation)
+        
+        /// <summary>
+        /// Esegue il programma tenendo conto dei parametri e opzioni passate
+        /// Si può trattare come se fosse la funzione Main() del programma
+        /// </summary>
+        protected override int Execute(CommandContext context, Settings settings, CancellationToken cancellation)
+        {
+            if (settings.Menu)
             {
-                if (settings.Menu == true)
-                {
-                    int choice = 0;
-                    MenuManager menu = new MenuManager(); 
-                    choice = menu.Prompt();
-                    Console.WriteLine(choice);
-                }
-                
-                return 0;
+                MenuManager menu = new MenuManager(); 
+                choice = menu.Prompt();
+                Console.WriteLine(choice);
             }
+            
+            /*
+             * Qui sotto si può mettere codice di prova che verrà eseguito sempre
+             * all'avvio del programma (dopo aver selezionato una qualsiasi scelta nel menu)
+             */
+            
+            
+            
+            
+            
+            /* end */
+            return 0;
+        }
         
-        #endregion
+        
     }
 }
 
