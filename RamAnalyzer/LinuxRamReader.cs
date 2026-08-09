@@ -1,12 +1,11 @@
 using System.ComponentModel;
 using ConsoleToolBox;
-using Spectre.Console.Cli;
 using System.Runtime.InteropServices;
 
-namespace ConsoleToolBox.ProcessRamReader;
+namespace ConsoleToolBox.Linux;
 
 
-static class ProcessRamReader
+static class LinuxProcessRamReader
 {
     public static List<(string Name, int Pid, double Megabytes)> GetTopProcesses(int count)
     {
@@ -55,7 +54,6 @@ static class ProcessRamReader
                 var parts = line.Split(' ', StringSplitOptions.RemoveEmptyEntries);
                 return long.Parse(parts[1]);
             }
-        }
         return 0;
     }
  

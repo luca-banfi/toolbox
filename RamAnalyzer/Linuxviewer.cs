@@ -1,12 +1,12 @@
 using System.ComponentModel;
 using ConsoleToolBox;
-using Spectre.Console.Cli;
 using System.Runtime.InteropServices;
+using Spectre.Console;
 
-namespace ConsoleToolBox.LinuxTopProcessesView;
+namespace ConsoleToolBox.Linux;
 
 
-static class LinuxTopProcessesView
+static class LinuxProcessesView
 {
     public static async Task RunAsync()
     {
@@ -22,7 +22,7 @@ static class LinuxTopProcessesView
             {
                 while (true)
                 {
-                    var top5 = ProcessRamReader.GetTopProcesses(5);
+                    var top5 = LinuxProcessRamReader.GetTopProcesses(5);
  
                     table.Rows.Clear();
                     foreach (var (name, pid, megabytes) in top5)
