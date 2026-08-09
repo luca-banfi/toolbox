@@ -15,10 +15,10 @@ public static class DiskAnalyzer
     };
     
     /// <summary>
-    /// Fa uno scan generale dei volumi montati sul pc
+    /// Performs a general scan of the mounted volumes on the PC.
     /// </summary>
-    /// <returns>Un oggetto DisksAttributes</returns>
-    /// <exception cref="DirectoryNotFoundException">Lancia l'eccezione se la cartella non viene trovata</exception>
+    /// <returns>A DisksAttributes object</returns>
+    /// <exception cref="DirectoryNotFoundException">Thrown if a directory is not found</exception>
     public static DisksAttributes Scan()
     {
         string[] validFileSystems = { 

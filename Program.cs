@@ -29,8 +29,8 @@ namespace ConsoleToolBox
         
         
         /// <summary>
-        /// Esegue il programma tenendo conto dei parametri e opzioni passate
-        /// Si può trattare come se fosse la funzione Main() del programma
+        /// Runs the program taking into account the provided parameters and options.
+        /// Can be treated as the program's Main() function.
         /// </summary>
         protected override int Execute(CommandContext context, Settings settings, CancellationToken cancellation)
         {
@@ -47,8 +47,8 @@ namespace ConsoleToolBox
              */
 
             var result = DiskAnalyzer.DiskAnalyzer.Scan();
-            result.PrintBasicView();
-            
+            //result.PrintBasicView();
+            result.PrintChartView();
             
             
             /* end */

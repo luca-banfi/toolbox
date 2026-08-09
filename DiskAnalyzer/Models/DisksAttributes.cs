@@ -10,7 +10,7 @@ public class DisksAttributes(List<DriveInfo?>? drive)
     public DisksAttributes() : this(null) {}
 
     /// <summary>
-    /// Stampa a terminale la tabella basilare
+    /// Prints the basic table to the terminal.
     /// </summary>
     public void PrintBasicView()
     {
@@ -47,15 +47,47 @@ public class DisksAttributes(List<DriveInfo?>? drive)
 
     public void PrintChartView()
     {
+        if (DiskInfoList != null)
+        {
+            foreach (var drive in DiskInfoList)
+            {
+                if (drive != null)
+                {
+                    var table = new Table().RoundedBorder();
+                    
+                    var chart = new BreakdownChart();
+                    var used = drive.TotalSize - drive.TotalFreeSpace;
+                    var total = drive.TotalSize;
+                    var usedPercent = Math.Round((double)used / total * 100, 2);
+                    var freePercent = Math.Round((double)drive.TotalFreeSpace / total * 100, 2);
+                    var diskLabel = drive.VolumeLabel ?? "Unknown";
+                    table.AddColumn(diskLabel);
+                    
+                    chart
+                        .ShowPercentage()
+                        .AddItem($"Used ({FormatSize(used)})", usedPercent, Color.Red)
+                        .AddItem($"Free ({FormatSize(drive.TotalFreeSpace)})", freePercent, Color.Green);
+
+                    table.AddRow(chart);
+                    
+                    AnsiConsole.Write(table);
+                    AnsiConsole.WriteLine();
+                }
+            }
+        }
+    }
+
+    public void PrintCompleteView()
+    {
         // TODO
     }
     
     
     /// <summary>
-    /// Formatta il valore in Byte in un multiplo più comodo
+    /// Formats a byte value into a more convenient unit.
     /// </summary>
-    /// <param name="bytes">Valore in byte da formattare</param>
-    /// <returns>La stringa con il valore formattato</returns>
+    /// <param name="bytes">Byte value to format</param>
+    /// <returns>The formatted value string</returns>
     private static string FormatSize(long bytes)
     {
         string[] suffixes = { "B", "KB", "MB", "GB", "TB" };
