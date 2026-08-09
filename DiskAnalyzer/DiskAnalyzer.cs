@@ -5,7 +5,7 @@ namespace ConsoleToolBox.DiskAnalyzer;
 
 public static class DiskAnalyzer
 {
-    private static DriveInfo? _diskInfo;
+    private static List<DriveInfo?>? _disksInfo = new();
 
     private static readonly EnumerationOptions Options = new EnumerationOptions
     {
@@ -15,25 +15,26 @@ public static class DiskAnalyzer
     };
     
     /// <summary>
-    /// Fa uno scan generale del disco su cui monta la cartella *path*
+    /// Fa uno scan generale dei volumi montati sul pc
     /// </summary>
-    /// <param name="path">Il percorso della cartella da analizzare</param>
-    /// <returns>Un oggetto DiskAttributes</returns>
+    /// <returns>Un oggetto DisksAttributes</returns>
     /// <exception cref="DirectoryNotFoundException">Lancia l'eccezione se la cartella non viene trovata</exception>
-    public static DiskAttributes Scan(string path)
+    public static DisksAttributes Scan()
     {
+        string[] validFileSystems = { 
+            "ext4", "ext3", "ext2", "btrfs", "xfs", 
+            "vfat", "fat32", "fat16", "fat", "ntfs", "exfat", "f2fs"
+        };
+        
         try
         {
-            // Se la cartella non esiste lancia un eccezione
-            if(!Directory.Exists(path)) throw new DirectoryNotFoundException();
-            
-            DirectoryInfo dirInfo = new DirectoryInfo(path);
-
             foreach (DriveInfo drive in DriveInfo.GetDrives())
             {
-                if (drive.IsReady && drive.Name.Equals(path))
+                // controlla se il file system è valido (ignora file system virtuali e inaccessibili)
+                if (drive.IsReady && validFileSystems.Contains(drive.DriveFormat.ToLower()))
                 {
-                    _diskInfo = drive;
+                    _disksInfo?.Add(drive);
+                    Console.WriteLine($"found {drive.Name}, {drive.DriveFormat}");
                 }
             }
 
@@ -43,7 +44,7 @@ public static class DiskAnalyzer
             Console.WriteLine(ex);
         }
         
-        return new DiskAttributes(_diskInfo);
+        return new DisksAttributes(_disksInfo);
     }
     
 

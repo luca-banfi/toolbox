@@ -46,8 +46,8 @@ namespace ConsoleToolBox
              * all'avvio del programma (dopo aver selezionato una qualsiasi scelta nel menu)
              */
 
-            var result = DiskAnalyzer.DiskAnalyzer.Scan("/");
-            result.Print();
+            var result = DiskAnalyzer.DiskAnalyzer.Scan();
+            result.PrintBasicView();
             
             
             
