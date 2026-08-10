@@ -13,7 +13,7 @@ public class RamAnalyzer
         // Status spinner for work
         AnsiConsole.Status()
             .Spinner(Spinner.Known.Aesthetic) //Test custom spinner animation
-            .Start("Loading informatio about OS...", ctx => { Thread.Sleep(2500); });
+            .Start("Loading information about OS...", ctx => { Thread.Sleep(2500); });
 
         AnsiConsole.MarkupLine($"OS detected: [aqua]{RuntimeInformation.OSDescription}[/]\n");
         AnsiConsole.MarkupLine($"Architecture detected: [aqua]{RuntimeInformation.OSArchitecture}[/]\n");

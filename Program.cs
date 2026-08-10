@@ -1,6 +1,8 @@
 ﻿using System.ComponentModel;
 using ConsoleToolBox;
 using Spectre.Console.Cli;
+using ConsoleToolBox.RAMAnalyzer;
+
 
 // Esegue l'applicazione
 var app = new CommandApp<ToolBoxCommand>();
@@ -36,12 +38,18 @@ namespace ConsoleToolBox
                     MenuManager menu = new MenuManager(); 
                     choice = menu.Prompt();
                     Console.WriteLine(choice);
+                    start(choice);
                 }
                 
                 return 0;
             }
         
         #endregion
+
+        public static async Task start (int choice)
+        {
+            await RamAnalyzer.OS_detection();
+        }
     }
 }
 
